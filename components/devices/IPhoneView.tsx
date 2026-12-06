@@ -3,6 +3,16 @@ import React from 'react';
 import { PROJECTS } from '../../constants';
 import { Wifi, Battery, Signal, Search, Gamepad2, Layers, AppWindow } from 'lucide-react';
 
+// Per-project looks come from constants.ts; these are the fallbacks.
+const FALLBACK_GRADIENTS = [
+  'bg-gradient-to-br from-[#4158D0] to-[#C850C0]',
+  'bg-gradient-to-br from-[#0093E9] to-[#80D0C7]',
+  'bg-gradient-to-br from-[#FF9A9E] to-[#FECFEF]',
+  'bg-gradient-to-br from-[#134E5E] to-[#71B280]',
+];
+const ICON_COLORS = ['bg-blue-600', 'bg-cyan-600', 'bg-pink-600', 'bg-emerald-600'];
+const isAppStore = (url?: string) => !!url && url.includes('apps.apple.com');
+
 const IPhoneView: React.FC = () => {
   const today = new Date();
   const dateString = today.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -44,22 +54,14 @@ const IPhoneView: React.FC = () => {
           {PROJECTS.map((project, index) => (
             <div key={index} className="flex flex-col bg-[#2c2c2e] rounded-[20px] overflow-hidden shadow-2xl group active:scale-[0.98] transition-transform duration-200 ring-1 ring-white/5">
               {/* Hero Image/Gradient Area */}
-              <div className={`relative h-72 w-full p-6 flex flex-col justify-between ${
-                  index === 0 ? 'bg-gradient-to-br from-[#4158D0] to-[#C850C0]' : 
-                  index === 1 ? 'bg-gradient-to-br from-[#0093E9] to-[#80D0C7]' : 
-                  index === 2 ? 'bg-gradient-to-br from-[#FF9A9E] to-[#FECFEF]' :
-                  'bg-gradient-to-br from-[#134E5E] to-[#71B280]'
-              }`}>
+              <div className={`relative h-72 w-full p-6 flex flex-col justify-between ${project.gradient ?? FALLBACK_GRADIENTS[index % FALLBACK_GRADIENTS.length]}`}>
                   <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-black/40" />
                   
                   {/* Card Header */}
                   <div className="relative z-10 flex flex-col h-full justify-between">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-white/70 drop-shadow-md block mb-1">
-                            {index === 0 ? 'FEATURED APP' : 
-                             index === 1 ? 'NEW RELEASE' : 
-                             index === 2 ? 'EDITOR\'S CHOICE' : 
-                             'FINANCE & AI'}
+                            {project.badge ?? 'PROJECT'}
                         </span>
                         <h3 className="text-3xl font-bold text-white leading-tight drop-shadow-lg w-[85%]">
                             {project.title}
@@ -75,14 +77,13 @@ const IPhoneView: React.FC = () => {
               <div className="bg-[#2c2c2e]/90 backdrop-blur-xl p-4 flex items-center justify-between relative border-t border-white/5">
                   <div className="flex items-center gap-3.5">
                       {/* App Icon */}
-                      <div className={`w-11 h-11 rounded-[10px] shadow-lg flex items-center justify-center text-lg ring-1 ring-white/10 ${
-                          index === 0 ? 'bg-blue-600' : 
-                          index === 1 ? 'bg-cyan-600' : 
-                          index === 2 ? 'bg-pink-600' : 
-                          'bg-emerald-600'
-                      }`}>
-                         <span className="font-bold">{project.title.charAt(0)}</span>
-                      </div>
+                      {project.icon ? (
+                        <img src={project.icon} alt={`${project.title} app icon`} className="w-11 h-11 rounded-[10px] shadow-lg ring-1 ring-white/10 object-cover" />
+                      ) : (
+                        <div className={`w-11 h-11 rounded-[10px] shadow-lg flex items-center justify-center text-lg ring-1 ring-white/10 ${ICON_COLORS[index % ICON_COLORS.length]}`}>
+                          <span className="font-bold">{project.title.charAt(0)}</span>
+                        </div>
+                      )}
                       
                       <div className="flex flex-col justify-center">
                           <span className="text-[13px] font-semibold text-white leading-tight">{project.title}</span>
@@ -96,7 +97,7 @@ const IPhoneView: React.FC = () => {
                     rel="noopener noreferrer"
                     className="bg-[#2c2c2e] hover:bg-[#3a3a3c] text-blue-500 text-[11px] font-bold px-5 py-1.5 rounded-full transition-colors uppercase tracking-wide border border-blue-500/20 hover:border-blue-500/40"
                   >
-                    GET
+                    {isAppStore(project.link) ? 'GET' : 'VIEW'}
                   </a>
               </div>
             </div>

@@ -1,53 +1,133 @@
-import React from 'react';
-import { SKILLS } from '../../constants';
+import React, { useEffect, useState } from 'react';
+import { AppWindow } from 'lucide-react';
+import { PROJECTS, SKILL_GROUPS, STATS } from '../../constants';
+import type { Stat, Tone } from '../../constants';
+import { clockTime, useNow, useReducedMotion } from '../../hooks';
 
-const WatchView: React.FC = () => {
+interface WatchViewProps {
+  active: boolean;
+}
+
+const TONE_TEXT: Record<Tone, string> = {
+  orange: 'text-orange-400',
+  green: 'text-green-400',
+  purple: 'text-purple-300',
+  pink: 'text-pink-400',
+  blue: 'text-sky-400',
+  cyan: 'text-cyan-300',
+  yellow: 'text-yellow-300',
+};
+
+const TONE_DOT: Record<Tone, string> = {
+  orange: 'bg-orange-400',
+  green: 'bg-green-400',
+  purple: 'bg-purple-300',
+  pink: 'bg-pink-400',
+  blue: 'bg-sky-400',
+  cyan: 'bg-cyan-300',
+  yellow: 'bg-yellow-300',
+};
+
+const live = PROJECTS.filter((project) => project.status === 'live');
+const coming = PROJECTS.filter((project) => project.status === 'coming');
+
+// Counted from PROJECTS, so it changes when ConstantLife goes live.
+const APP_STORE: Stat = {
+  kicker: 'App Store',
+  value: String(live.length),
+  unit: live.length === 1 ? 'app live' : 'apps live',
+  label: `${live.map((project) => project.shortTitle).join(' and ')}${coming.length ? `; ${coming.map((project) => project.shortTitle).join(', ')} coming` : ''}`,
+  tone: 'blue',
+  icon: AppWindow,
+};
+
+const STACK: Stat[] = [APP_STORE, ...STATS];
+
+const WatchView: React.FC<WatchViewProps> = ({ active }) => {
+  const now = useNow();
+  const reducedMotion = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (!active || paused || reducedMotion) return;
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % STACK.length), 3200);
+    return () => window.clearInterval(id);
+  }, [active, paused, reducedMotion]);
+
+  const stat = STACK[index];
+  const Icon = stat.icon;
+
   return (
-    <div className="relative w-full h-full flex items-center justify-center animate-float-medium">
-      {/* Watch Case */}
-      <div className="relative w-[220px] h-[270px] bg-[#1c1c1e] rounded-[48px] border-[6px] border-[#3a3a3c] shadow-[0_0_0_2px_#000,0_20px_40px_rgba(0,0,0,0.5)] overflow-hidden ring-1 ring-white/20">
-        
-        {/* Digital Crown */}
-        <div className="absolute -right-[14px] top-16 w-3 h-10 bg-[#2c2c2e] rounded-r-md border-l border-black/50 shadow-sm" />
-        {/* Side Button */}
-        <div className="absolute -right-[10px] top-32 w-2 h-14 bg-[#2c2c2e] rounded-r-md" />
+    <div className="relative h-full w-full animate-float-medium">
+      {/* Band */}
+      <div className="absolute top-0 left-[22%] h-[15%] w-[50%] rounded-t-[30%] bg-linear-to-t from-[#26262a] to-transparent" aria-hidden />
+      <div className="absolute bottom-0 left-[22%] h-[15%] w-[50%] rounded-b-[30%] bg-linear-to-b from-[#26262a] to-transparent" aria-hidden />
+
+      {/* Case */}
+      <div
+        className="absolute top-[12%] right-[6%] bottom-[12%] left-0 bg-[#1b1b1e] p-[3.6%] shadow-[0_0_0_1.5px_#3c3c41,0_26px_60px_rgba(0,0,0,0.6)] ring-1 ring-white/20"
+        style={{ borderRadius: '27% / 22%' }}
+      >
+        {/* Digital Crown and side button */}
+        <span
+          className="absolute top-[22%] -right-[6.5%] h-[14%] w-[7%] rounded-r-[40%] bg-[repeating-linear-gradient(0deg,#4a4a50_0px,#4a4a50_2px,#2c2c30_2px,#2c2c30_4px)] shadow-[inset_-1px_0_0_rgba(255,255,255,0.15)]"
+          aria-hidden
+        />
+        <span className="absolute top-[46%] -right-[3.5%] h-[19%] w-[3.5%] rounded-r-md bg-[#2c2c30]" aria-hidden />
 
         {/* Screen */}
-        <div className="w-full h-full bg-black p-4 overflow-y-auto glass-scroll">
-           <div className="flex flex-col items-center gap-4 py-4">
-              <div className="text-center mb-2">
-                  <h2 className="text-orange-500 text-sm font-semibold uppercase tracking-wider">Skills</h2>
-                  <p className="text-white text-[10px] opacity-70">Tech Stack</p>
-              </div>
-              
-              {/* Hex Grid / Bubbles Layout Simulation */}
-              <div className="flex flex-wrap justify-center gap-2">
-                 {[...SKILLS.ios, ...SKILLS.mlFrameworks, ...SKILLS.architectureBackend, ...SKILLS.toolsLanguages].map((skill, i) => {
-                     // Randomize colors slightly based on index for variety
-                     const colors = [
-                         'bg-orange-500/20 text-orange-200 border-orange-500/30',
-                         'bg-blue-500/20 text-blue-200 border-blue-500/30',
-                         'bg-purple-500/20 text-purple-200 border-purple-500/30',
-                         'bg-green-500/20 text-green-200 border-green-500/30'
-                     ];
-                     const colorClass = colors[i % colors.length];
+        <div className="@container relative h-full w-full overflow-hidden bg-black" style={{ borderRadius: '23% / 18.5%' }}>
+          <div className="h-full overflow-y-auto px-[8%] pt-[7%] pb-[14%] no-scrollbar">
+            <div className="flex items-center justify-between">
+              <span className="text-[13px] font-semibold text-orange-400">Skills</span>
+              <span className="text-[13px] font-semibold text-white">{clockTime(now)}</span>
+            </div>
 
-                     return (
-                         <div key={i} className={`
-                            flex items-center justify-center px-2 py-1.5 rounded-full border text-[10px] font-medium backdrop-blur-sm
-                            ${colorClass}
-                         `}>
-                             {skill}
-                         </div>
-                     )
-                 })}
+            {/* Smart Stack */}
+            <button
+              type="button"
+              onClick={() => setIndex((index + 1) % STACK.length)}
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+              className="relative mt-2.5 block min-h-[118px] w-full overflow-hidden rounded-[18px] bg-[#1c1c1e] p-3 pr-6 text-left focus-visible:outline-2 focus-visible:outline-white/60"
+              aria-label={`${stat.kicker}: ${stat.value}${stat.unit ? ` ${stat.unit}` : ''}. ${stat.label}. Show the next one.`}
+            >
+              <div key={index} className="animate-fade-in">
+                <p className={`flex items-center gap-1 text-[10.5px] font-semibold tracking-wide uppercase ${TONE_TEXT[stat.tone]}`}>
+                  <Icon size={11} strokeWidth={2.6} /> {stat.kicker}
+                </p>
+                <p className="mt-1 flex items-baseline gap-1">
+                  <span className={`text-[30px] leading-none font-bold tracking-tight ${TONE_TEXT[stat.tone]}`}>{stat.value}</span>
+                  {stat.unit && <span className="text-[13px] font-semibold text-white/70">{stat.unit}</span>}
+                </p>
+                <p className="mt-1.5 text-[11.5px] leading-snug text-white/70">{stat.label}</p>
               </div>
-           </div>
+              <span className="absolute top-1/2 right-2 flex -translate-y-1/2 flex-col gap-[3px]" aria-hidden>
+                {STACK.map((item, i) => (
+                  <span key={item.kicker} className={`h-1 w-1 rounded-full transition-colors ${i === index ? TONE_DOT[stat.tone] : 'bg-white/20'}`} />
+                ))}
+              </span>
+            </button>
+
+            {/* The stack */}
+            {SKILL_GROUPS.map((group) => (
+              <section key={group.id} className="mt-4">
+                <h3 className="text-[10.5px] font-semibold tracking-wider text-orange-400/90 uppercase">{group.label}</h3>
+                <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                  {group.skills.map((skill) => (
+                    <li key={skill} className="rounded-full bg-white/10 px-2 py-1 text-[11px] leading-none text-white/85">
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
         </div>
       </div>
-      
-      {/* Watch Band (Visual Hint) */}
-      <div className="absolute -z-10 w-[140px] h-[350px] bg-zinc-800 rounded-[40px] opacity-40"></div>
     </div>
   );
 };

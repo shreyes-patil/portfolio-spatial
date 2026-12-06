@@ -2,7 +2,9 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Shreyas H Patil | iOS Engineer</title>
     <meta name="description" content="iOS engineer (Swift, SwiftUI) and founding mobile engineer at ConstantLife.AI. The Real Santa: Video Call and FlashGen on the App Store; real-time voice and video, Apple Foundation Models." />
     <link rel="canonical" href="https://www.shreyaspatil.me/" />
@@ -17,60 +19,41 @@
     <meta name="twitter:title" content="Shreyas H Patil | iOS Engineer" />
     <meta name="twitter:description" content="iOS engineer (Swift, SwiftUI) and founding mobile engineer at ConstantLife.AI. The Real Santa: Video Call and FlashGen on the App Store; real-time voice and video, Apple Foundation Models." />
     <meta name="twitter:image" content="https://www.shreyaspatil.me/og-image.png" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-      
-      body {
-        font-family: 'Inter', sans-serif;
-        margin: 0;
-        padding: 0;
-        overflow: hidden; /* Prevent scroll on body, handle inside components */
-        background-color: #000;
-        color: white;
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shreyas H Patil",
+        "jobTitle": "Founding Mobile Engineer",
+        "worksFor": { "@type": "Organization", "name": "Computer Biology Labs (ConstantLife.AI)" },
+        "url": "https://www.shreyaspatil.me/",
+        "sameAs": ["https://github.com/shreyes-patil", "https://www.linkedin.com/in/shreyes-patil"],
+        "knowsAbout": ["iOS", "Swift", "SwiftUI", "LiveKit", "WebRTC", "Apple Foundation Models"],
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "Northeastern University" },
+          { "@type": "CollegeOrUniversity", "name": "CMR University" }
+        ],
+        "address": { "@type": "PostalAddress", "addressLocality": "Fort Lauderdale", "addressRegion": "FL", "addressCountry": "US" }
       }
-
-      /* Custom scrollbar for glass panels */
-      .glass-scroll::-webkit-scrollbar {
-        width: 6px;
-      }
-      .glass-scroll::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      .glass-scroll::-webkit-scrollbar-thumb {
-        background-color: rgba(255, 255, 255, 0.2);
-        border-radius: 20px;
-      }
-
-      /* Float Animation */
-      @keyframes float-slow {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-15px); }
-      }
-      @keyframes float-medium {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-10px); }
-      }
-      .animate-float-slow {
-        animation: float-slow 6s ease-in-out infinite;
-      }
-      .animate-float-medium {
-        animation: float-medium 5s ease-in-out infinite;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
-  }
-}
-</script>
-</head>
+    </script>
+  </head>
   <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <noscript>
+      <main style="max-width: 640px; margin: 48px auto; padding: 0 20px; line-height: 1.5">
+        <h1>Shreyas H Patil</h1>
+        <p>iOS engineer (Swift, SwiftUI) and founding mobile engineer at ConstantLife.AI. The Real Santa: Video Call and FlashGen on the App Store.</p>
+        <p>
+          <a style="color: #7dd3fc" href="https://drive.google.com/file/d/1VHMEftO6itfCqUBXK_yJgQxTuOcWkFjx/view?usp=sharing">Résumé</a> ·
+          <a style="color: #7dd3fc" href="https://github.com/shreyes-patil">GitHub</a> ·
+          <a style="color: #7dd3fc" href="https://linkedin.com/in/shreyes-patil">LinkedIn</a>
+        </p>
+        <p>This site is interactive: turn on JavaScript to explore it.</p>
+      </main>
+    </noscript>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

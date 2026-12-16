@@ -106,7 +106,7 @@ const MacBookView: React.FC<MacBookViewProps> = ({ active, variant, onNavigate }
           <p className="text-zinc-600">-----------------</p>
           <KV k="name">{PROFILE.name}</KV>
           <KV k="role">Founding Mobile Engineer, ConstantLife.AI</KV>
-          <KV k="focus">iOS · Swift · SwiftUI · real-time voice &amp; video</KV>
+          <KV k="focus">iOS · SwiftUI · Next.js · TypeScript · real-time voice &amp; video</KV>
           <KV k="shipped">
             {live.map((project) => project.title).join(' · ')} <span className="text-zinc-500">(App Store)</span>
           </KV>

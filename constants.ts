@@ -36,7 +36,7 @@ export interface NavigateTarget {
 
 export const PROFILE = {
   name: 'Shreyas H Patil',
-  role: 'iOS Engineer',
+  role: 'iOS & Full-Stack Engineer',
   headline: 'Founding Mobile Engineer at ConstantLife.AI',
   location: 'Fort Lauderdale, FL',
   education: 'MS Information Systems, Northeastern',
@@ -48,7 +48,7 @@ export const PROFILE = {
     resume: 'https://drive.google.com/file/d/1VHMEftO6itfCqUBXK_yJgQxTuOcWkFjx/view?usp=sharing',
   },
   summary:
-    'iOS engineer (Swift, SwiftUI) with apps live on the App Store. As founding mobile engineer at an AI startup, I built its native apps for museums and families: real-time voice and video (LiveKit/WebRTC), roles and security, Swift concurrency and App Store release. I also built its web apps and pitched to investors and customers.',
+    'Founding engineer who ships the whole product: native iOS apps (Swift, SwiftUI) on the App Store and the web apps beside them (Next.js, React, TypeScript). In 9 months at ConstantLife.AI I took our product from zero to production: two iOS apps and two web apps for museums, schools and families, with real-time voice and video (LiveKit/WebRTC), Stripe payments, roles and security. I also pitched to investors and customers and ran our live events.',
 };
 
 // ---------------------------------------------------------------- Projects (iPhone)
@@ -95,6 +95,7 @@ export const PROJECTS: Project[] = [
       'A SwiftUI app where kids video-call a live AI Santa. It was approved on its first App Store review, the same day work began.',
       'Calls run in real time over LiveKit (WebRTC), and Santa is keyed into his scene by a Core Image chroma-key kernel running on Metal.',
       'I also built the Santa website, santa.constantlife.ai, in Next.js: first page to paid live video calls in 15 days.',
+      'Santa is COPPA-compliant: payment doubles as verified parental consent, and the kids\' pages carry no analytics.',
     ],
     link: 'https://apps.apple.com/us/app/the-real-santa-video-call/id6842989669',
     demo: {
@@ -344,8 +345,8 @@ export const SKILL_GROUPS: { id: string; label: string; skills: string[] }[] = [
   },
   {
     id: 'web',
-    label: 'Backend & Web',
-    skills: ['REST APIs', 'JSON', 'SSE', 'Supabase', 'Stripe', 'AWS S3/CloudFront', 'Realm', 'Firebase', 'Next.js', 'React', 'TypeScript', 'JavaScript', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Playwright', 'Vercel'],
+    label: 'Web & Backend',
+    skills: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Stripe', 'REST APIs', 'JSON', 'SSE', 'Supabase', 'AWS S3/CloudFront', 'Realm', 'Firebase', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Playwright', 'Vercel'],
   },
   {
     id: 'tools',

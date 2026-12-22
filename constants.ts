@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { BadgeCheck, CircleCheck, Globe, Landmark, Laptop, ShieldCheck, Smartphone, Sparkles, Tablet, Users, Watch } from 'lucide-react';
+import { BadgeCheck, CircleCheck, FileCheck2, Globe, Landmark, Laptop, Rocket, ShieldCheck, Smartphone, Sparkles, Tablet, TestTube2, Users, Watch } from 'lucide-react';
 
 // Every claim on this site comes from the résumé or the career record behind it.
 
@@ -48,12 +48,15 @@ export const PROFILE = {
     resume: 'https://drive.google.com/file/d/1VHMEftO6itfCqUBXK_yJgQxTuOcWkFjx/view?usp=sharing',
   },
   summary:
-    'Founding engineer who ships the whole product: native iOS apps (Swift, SwiftUI) on the App Store and the web apps beside them (Next.js, React, TypeScript). In 9 months at ConstantLife.AI I took our product from zero to production: two iOS apps and two web apps for museums, schools and families, with real-time voice and video (LiveKit/WebRTC), Stripe payments, roles and security. I also pitched to investors and customers and ran our live events.',
+    'Founding engineer who builds the same product on the web and on iOS: Next.js, React and TypeScript in the browser, Swift and SwiftUI on the iPhone. In 9 months at ConstantLife.AI I took our product from zero to production: two web apps and two iOS apps for museums, schools and families, with live conversations with AI personas, real-time voice and video, Stripe payments, roles and security. I also pitched to investors and customers and ran our live events. On my own time I build to learn: TieOut checks every number an AI model reads against the source document, and Steady is a web + iPhone concept on one shared data model.',
 };
 
 // ---------------------------------------------------------------- Projects (iPhone)
 
+// status is about the App Store only: 'live' and 'coming' feed the Watch's App Store count.
 export type ProjectStatus = 'live' | 'coming' | 'project';
+
+export type Platform = 'Web' | 'iOS' | 'visionOS';
 
 export interface Project {
   id: string;
@@ -68,7 +71,11 @@ export interface Project {
   tags: string[];
   date: string;
   description: string[];
+  platforms: Platform[];
   link?: string; // App Store for apps, GitHub for projects
+  site?: { url: string; label: string }; // the website or live demo
+  /** A still screenshot when there is no recording: a phone screen or a browser window. */
+  still?: { src: string; alt: string; frame: 'phone' | 'browser' };
   demo?: {
     src: string;
     poster: string;
@@ -83,21 +90,23 @@ export const PROJECTS: Project[] = [
     id: 'santa',
     title: 'The Real Santa: Video Call',
     shortTitle: 'The Real Santa',
-    subtitle: 'Kids video-call a live AI Santa',
-    badge: 'LIVE ON THE APP STORE',
+    subtitle: 'Kids video-call a live AI Santa, on the web and on iPhone',
+    badge: 'LIVE NOW',
     status: 'live',
-    role: 'Built and shipped the iOS app',
+    platforms: ['Web', 'iOS'],
+    role: 'Built the website and the iOS app',
     icon: '/icons/santa.jpg',
     gradient: 'bg-linear-to-br from-[#7f1d1d] via-[#b91c1c] to-[#d97706]',
-    tags: ['SwiftUI', 'LiveKit (WebRTC)', 'Core Image', 'Metal'],
-    date: 'December 2026',
+    tags: ['Next.js', 'Stripe', 'SwiftUI', 'LiveKit (WebRTC)', 'Core Image', 'Metal'],
+    date: 'November – December 2026',
     description: [
-      'A SwiftUI app where kids video-call a live AI Santa. It was approved on its first App Store review, the same day work began.',
-      'Calls run in real time over LiveKit (WebRTC), and Santa is keyed into his scene by a Core Image chroma-key kernel running on Metal.',
-      'I also built the Santa website, santa.constantlife.ai, in Next.js: first page to paid live video calls in 15 days.',
+      'Kids video-call a live AI Santa. I built both versions: the website first, then the native app.',
+      'The website, santa.constantlife.ai, went from first page to paid live video calls in 15 days: a parent purchase flow on Stripe, email-code sign-in, and Santa keyed into his scene in WebGL.',
+      'The SwiftUI app was approved on its first App Store review, the same day work began. Calls run in real time over LiveKit (WebRTC), with a Core Image chroma-key kernel running on Metal.',
       'Santa is COPPA-compliant: payment doubles as verified parental consent, and the kids\' pages carry no analytics.',
     ],
     link: 'https://apps.apple.com/us/app/the-real-santa-video-call/id6842989669',
+    site: { url: 'https://santa.constantlife.ai', label: 'Website' },
     demo: {
       src: '/demos/santa.mp4',
       poster: '/demos/santa-poster.jpg',
@@ -108,24 +117,68 @@ export const PROJECTS: Project[] = [
     id: 'constantlife',
     title: 'ConstantLife',
     shortTitle: 'ConstantLife',
-    subtitle: 'Museums turn archives into AI personas',
-    badge: 'COMING TO THE APP STORE',
+    subtitle: 'Museums and organizations turn their archives into AI personas that talk live with their audiences',
+    badge: 'ON THE WEB',
     status: 'coming',
-    role: 'Sole iOS engineer',
+    platforms: ['Web', 'iOS'],
+    role: 'Built the web app and the iOS app',
     icon: '/icons/constantlife.png',
     gradient: 'bg-linear-to-br from-[#0b1d3a] via-[#123a6b] to-[#b8893b]',
-    tags: ['SwiftUI', 'LiveKit (WebRTC)', 'Swift Concurrency', 'XCTest'],
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Playwright', 'SwiftUI', 'LiveKit (WebRTC)', 'XCTest'],
     date: 'March 2026 – Present',
     description: [
-      'A SwiftUI iPhone and iPad app for museums to turn their archives into AI personas of historical figures: uploads, knowledge curation, cited answer testing and live voice. I am its sole iOS engineer.',
-      'I kept it at feature parity with a fast-moving web app for every role, porting Knowledge, Testing and Timeline in 3 weeks, and took unit testing from zero to 255 XCTest tests.',
-      'Organization accounts have 4 roles (owner, admin, contributor, viewer) on one default-deny access model, and every sign-in path goes through a fail-closed MFA gate.',
+      'Museums and organizations upload their archives (PDFs, scans, handwritten notes) and turn them into AI personas, such as historical figures, that hold live conversations with visitors, with cited-answer testing to check every answer against its sources.',
+      'On the web, I took constantlife.app from a blank Next.js repo to production in under 4 days (Supabase auth, authenticator-app 2FA, S3 uploads), then built its organization tier: 4 roles, 16 capabilities, default-deny, covered by 61 Playwright specs.',
+      'On iPhone and iPad, I am the sole iOS engineer: the SwiftUI app keeps feature parity with the web for every role (Knowledge, Testing and Timeline ported in 3 weeks), with unit testing taken from zero to 255 XCTest tests.',
+      'I prepared both web apps for a SOC 2-style security certification: fail-closed MFA, a Content Security Policy staged then enforced, and 11 audit findings fixed.',
     ],
+    site: { url: 'https://constantlife.app', label: 'Web app' },
     demo: {
       src: '/demos/constantlife.mp4',
       poster: '/demos/constantlife-poster.jpg',
       caption: "A museum's Mark Twain persona: its knowledge and its life on a timeline",
     },
+  },
+  {
+    id: 'tieout',
+    title: 'TieOut',
+    shortTitle: 'TieOut',
+    subtitle: 'AI reads the documents; code checks every number',
+    badge: 'LIVE DEMO',
+    status: 'project',
+    platforms: ['Web'],
+    role: 'Built solo, end to end',
+    gradient: 'bg-linear-to-br from-[#0b1736] via-[#13306b] to-[#0f766e]',
+    tags: ['TypeScript', 'React Router', 'Claude API', 'pdf.js', 'Vitest'],
+    date: 'December 2026',
+    description: [
+      "Reads a property's rent roll and its operating statement and ties every unit to the books, or flags each gap with the dollar amount, the units involved and the page to check.",
+      'A model does one job: read values exactly as printed. Everything after is plain code: it checks every value against the PDF\'s own text and printed totals, then rebuilds each line of the books from the units.',
+      'On a real 134-unit public filing it verified all 1,614 values against the PDF, for $1.24 of model time. On test files with planted problems it caught every one, with no false alarms.',
+    ],
+    site: { url: 'https://tieout26.vercel.app', label: 'Live' },
+    still: { src: '/demos/tieout.jpg', alt: 'TieOut: every unit ties to the books, or the gap gets flagged', frame: 'browser' },
+  },
+  {
+    id: 'steady',
+    title: 'Steady',
+    shortTitle: 'Steady',
+    subtitle: 'A prescription-skincare companion, on iPhone and the web',
+    badge: 'CONCEPT',
+    status: 'project',
+    platforms: ['Web', 'iOS'],
+    role: 'Built solo in 3 days',
+    gradient: 'bg-linear-to-br from-[#1f3d34] via-[#2f5d50] to-[#a7c4b5]',
+    tags: ['SwiftUI', 'SwiftData', 'Foundation Models', 'Next.js', 'Playwright'],
+    date: 'December 2026',
+    description: [
+      'A companion that keeps people on prescription skincare through the irritation weeks, built as a working concept.',
+      'On iPhone (SwiftUI, SwiftData): a 10-second nightly check-in, progress photos that line up week to week, and a note for the care team drafted on device with Apple Foundation Models. The patient reads and edits it before anything is sent.',
+      'On the web (Next.js): a patient visit flow and a care-team dashboard that asks for a review before a refill when irritation runs high. Both read one shared data model, with tests and CI on every push.',
+      'Synthetic data only, and the app never gives treatment advice.',
+    ],
+    site: { url: 'https://steady26.vercel.app', label: 'Demo' },
+    still: { src: '/demos/steady-checkin.png', alt: 'Steady: the 10-second nightly check-in', frame: 'phone' },
   },
   {
     id: 'flashgen',
@@ -134,6 +187,7 @@ export const PROJECTS: Project[] = [
     subtitle: 'AI flashcards from any topic',
     badge: 'ON THE APP STORE',
     status: 'live',
+    platforms: ['iOS'],
     role: 'My own app, built and shipped',
     icon: '/icons/flashgen.png',
     gradient: 'bg-linear-to-br from-[#4158D0] to-[#C850C0]',
@@ -152,6 +206,7 @@ export const PROJECTS: Project[] = [
     subtitle: 'Immersive 3D on visionOS',
     badge: 'VISIONOS PROJECT',
     status: 'project',
+    platforms: ['visionOS'],
     gradient: 'bg-linear-to-br from-[#0093E9] to-[#80D0C7]',
     tags: ['SwiftUI', 'visionOS', 'ARKit', 'RealityKit'],
     date: 'Oct 2024 – Dec 2024',
@@ -168,6 +223,7 @@ export const PROJECTS: Project[] = [
     subtitle: 'Photo editing with on-device ML',
     badge: 'CORE ML PROJECT',
     status: 'project',
+    platforms: ['iOS'],
     gradient: 'bg-linear-to-br from-[#FF9A9E] to-[#FECFEF]',
     tags: ['SwiftUI', 'Core Image', 'Core ML', 'MVVM'],
     date: 'Oct 2024 – Nov 2024',
@@ -184,6 +240,7 @@ export const PROJECTS: Project[] = [
     subtitle: 'Cash-flow forecasts, built in 48 hours',
     badge: '48-HOUR BUILD',
     status: 'project',
+    platforms: ['iOS'],
     gradient: 'bg-linear-to-br from-[#134E5E] to-[#71B280]',
     tags: ['SwiftUI', 'Charts', 'Clean Architecture', 'AI'],
     date: 'Nov 2024 – Dec 2024',
@@ -233,7 +290,7 @@ export const TIMELINE: TimelineEntry[] = [
     org: 'Computer Biology Labs (ConstantLife.AI)',
     location: 'Fort Lauderdale, FL',
     summary:
-      'Built the native apps of an AI startup for museums and families: real-time voice and video, roles and security, Swift concurrency and App Store release. Also built its web apps and pitched to investors and customers.',
+      'Built the web apps and the native iOS apps of an AI startup for museums and families: live AI personas, real-time voice and video, payments, roles and security, from first commit to production and the App Store. Also pitched to investors and customers.',
     milestones: [
       { date: 'Mar 2026', title: 'Joined as founding mobile engineer', detail: 'Computer Biology Labs (ConstantLife.AI), Fort Lauderdale.' },
       { date: 'Apr 2026', title: 'Live voice, then TestFlight', detail: 'Real-time voice over LiveKit (WebRTC) went live behind a flag, and the native app reached TestFlight a week later.' },
@@ -247,16 +304,28 @@ export const TIMELINE: TimelineEntry[] = [
       { date: 'Dec 2026', title: 'The Real Santa ships', detail: 'Approved on its first App Store review, the same day work began.', project: 'santa' },
     ],
     details: [
+      "Built and ran the company's web apps in Next.js, React and TypeScript: the persona platform's web app (constantlife.app), from a blank repo to production in under 4 days, then its 4-role organization tier (16 capabilities, default-deny) and 61 Playwright specs; and the Santa website (santa.constantlife.ai), first page to paid live video calls in 15 days",
+      'Prepared both web apps for a SOC 2-style security certification: fail-closed MFA, clickjacking protection, a Content Security Policy staged then enforced, 11 audit findings fixed',
       'Built and shipped The Real Santa: Video Call, a SwiftUI app where kids video-call a live AI Santa (LiveKit/WebRTC, Core Image chroma-key kernel on Metal), approved on its first App Store review the same day work began',
       'Sole iOS engineer of ConstantLife, a SwiftUI iPhone/iPad app for museums to turn archives into AI personas of historical figures: uploads, knowledge curation, cited answer testing and live voice',
       'Kept the native app at feature parity with a fast-moving web app for every role, porting Knowledge, Testing and Timeline in 3 weeks; took unit testing from zero to 255 XCTest tests',
       'Designed organization accounts with 4 roles (owner, admin, contributor, viewer), unified 13 permission flags into one default-deny access model mirroring the web, and routed every sign-in path through a fail-closed MFA gate',
       'Took a two-product codebase to its first App Store submission in a day using compile-time feature flags; traced a private-API rejection into the LiveKit SDK and resubmitted within the hour',
       'Replaced a crashing ~3 GB on-device LLM (Gemma via llama.cpp) with Apple Foundation Models tool calling (@Generable, 21 tools), proposed and built in a single day',
-      "Also built and ran the company's web apps in Next.js, React and TypeScript: the persona platform's web app (constantlife.app) and the Santa website (santa.constantlife.ai), first page to paid live video calls in 15 days",
       "Launched the company's first public AI persona (George Washington, for America's 250th) 10 days after the first commit: no-login live voice in the browser, a History Fort Lauderdale debut and WSVN 7News coverage",
       'Pitched investors and buyers, demoed at 3 industry conferences and ran 5 live events on site (hundreds of museum visitors, thousands at schools); delivered for 3 museums, 2 schools and an enterprise client',
     ],
+  },
+  {
+    id: 'side-builds-2026',
+    kind: 'milestone',
+    year: '2026',
+    period: 'December 2026',
+    title: 'TieOut and Steady',
+    org: 'Side builds',
+    summary:
+      'TieOut: a model reads rent rolls and operating statements, and code verifies every value against the PDF (1,614 of 1,614 on a real filing). Steady: a SwiftUI iPhone app and a Next.js care-team dashboard on one shared data model.',
+    projects: ['tieout', 'steady'],
   },
   {
     id: 'northeastern',
@@ -334,6 +403,11 @@ export const TIMELINE: TimelineEntry[] = [
 
 export const SKILL_GROUPS: { id: string; label: string; skills: string[] }[] = [
   {
+    id: 'web',
+    label: 'Web & Backend',
+    skills: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Stripe', 'REST APIs', 'JSON', 'SSE', 'Supabase', 'AWS S3/CloudFront', 'Realm', 'Firebase', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Playwright', 'Vitest', 'Zod', 'Vercel'],
+  },
+  {
     id: 'ios',
     label: 'iOS',
     skills: ['Swift', 'SwiftUI', 'UIKit', 'Swift Concurrency', 'async/await', 'GCD', 'Combine', 'Observation', 'MVVM', 'Core Data', 'SwiftData', 'Codable', 'URLSession', 'Keychain', 'AVFoundation', 'Core Image', 'MetalKit', 'Accessibility', 'Dynamic Type', 'XCTest', 'WatchKit', 'App Intents', 'HealthKit', 'MusicKit'],
@@ -341,17 +415,12 @@ export const SKILL_GROUPS: { id: string; label: string; skills: string[] }[] = [
   {
     id: 'ai',
     label: 'Real-time & AI',
-    skills: ['LiveKit (WebRTC)', 'Apple Foundation Models', 'Core ML', 'ONNX Runtime', 'llama.cpp', 'Vision', 'Speech', 'ARKit', 'RealityKit'],
-  },
-  {
-    id: 'web',
-    label: 'Web & Backend',
-    skills: ['Next.js', 'React', 'TypeScript', 'JavaScript', 'Stripe', 'REST APIs', 'JSON', 'SSE', 'Supabase', 'AWS S3/CloudFront', 'Realm', 'Firebase', 'Node.js', 'Python', 'FastAPI', 'PostgreSQL', 'Playwright', 'Vercel'],
+    skills: ['LLM apps (Claude, GPT, Gemini)', 'Verifying model output', 'LiveKit (WebRTC)', 'Apple Foundation Models', 'Core ML', 'ONNX Runtime', 'llama.cpp', 'Vision', 'Speech', 'ARKit', 'RealityKit'],
   },
   {
     id: 'tools',
     label: 'Tools',
-    skills: ['Xcode', 'Swift Package Manager', 'TestFlight', 'App Store Connect', 'Git', 'GitHub', 'Sentry', 'Claude Code', 'Codex'],
+    skills: ['Xcode', 'Swift Package Manager', 'TestFlight', 'App Store Connect', 'Git', 'GitHub', 'Sentry', 'GitHub Actions', 'Claude Code', 'Codex'],
   },
 ];
 
@@ -372,6 +441,9 @@ export const STATS: Stat[] = [
   { kicker: 'App Review', value: 'Same day', label: 'The Real Santa, approved on its first review', tone: 'orange', icon: BadgeCheck },
   { kicker: 'On-device AI', value: '21', unit: 'tools', label: 'Apple Foundation Models tool calling, built in a day', tone: 'purple', icon: Sparkles },
   { kicker: 'Web', value: '15', unit: 'days', label: 'Santa website: first page to paid live calls', tone: 'pink', icon: Globe },
+  { kicker: 'Web', value: '< 4', unit: 'days', label: 'constantlife.app: blank Next.js repo to production', tone: 'blue', icon: Rocket },
+  { kicker: 'Web tests', value: '61', unit: 'specs', label: 'Playwright end-to-end specs, every role', tone: 'green', icon: TestTube2 },
+  { kicker: 'AI, checked', value: '1,614', unit: 'values', label: 'Read by a model, verified by code against the PDF (TieOut)', tone: 'purple', icon: FileCheck2 },
   { kicker: 'Security', value: '4', unit: 'roles', label: 'Org accounts on one default-deny access model', tone: 'blue', icon: ShieldCheck },
   { kicker: 'Delivered', value: '3 + 2', label: 'Museums and schools delivered for, plus an enterprise client', tone: 'cyan', icon: Landmark },
   { kicker: 'On stage', value: '5', unit: 'events', label: 'Live events run on site, plus 3 conferences', tone: 'yellow', icon: Users },

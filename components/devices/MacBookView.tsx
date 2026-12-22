@@ -36,8 +36,12 @@ const DEVICE_ALIASES: Record<string, DeviceType> = {
 
 const deviceLabel = (device: DeviceType) => NAVIGATION_ITEMS.find((item) => item.id === device)?.label ?? device;
 
-const statusLabel = (project: Project) =>
-  project.status === 'live' ? 'App Store' : project.status === 'coming' ? 'App Store, coming soon' : 'GitHub';
+const statusLabel = (project: Project) => {
+  const where = project.status === 'live' ? ['App Store'] : project.status === 'coming' ? ['App Store soon'] : [];
+  if (project.site) where.unshift(project.site.url.replace(/^https?:\/\//, ''));
+  if (!where.length) where.push('GitHub');
+  return `${project.platforms.join(' + ')} · ${where.join(', ')}`;
+};
 
 const ExtLink: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
   <a
@@ -89,6 +93,8 @@ const MacBookView: React.FC<MacBookViewProps> = ({ active, variant, onNavigate }
 
   const live = PROJECTS.filter((project) => project.status === 'live');
   const coming = PROJECTS.filter((project) => project.status === 'coming');
+  const onWeb = PROJECTS.filter((project) => project.site && project.status !== 'project');
+  const builds = PROJECTS.filter((project) => project.site && project.status === 'project');
   const founding = TIMELINE[0];
 
   const whoami = (
@@ -106,11 +112,15 @@ const MacBookView: React.FC<MacBookViewProps> = ({ active, variant, onNavigate }
           <p className="text-zinc-600">-----------------</p>
           <KV k="name">{PROFILE.name}</KV>
           <KV k="role">Founding Mobile Engineer, ConstantLife.AI</KV>
-          <KV k="focus">iOS · SwiftUI · Next.js · TypeScript · real-time voice &amp; video</KV>
-          <KV k="shipped">
-            {live.map((project) => project.title).join(' · ')} <span className="text-zinc-500">(App Store)</span>
+          <KV k="focus">web + iOS · Next.js · TypeScript · SwiftUI · real-time voice &amp; video</KV>
+          <KV k="web">
+            {onWeb.map((project) => project.site!.url.replace(/^https?:\/\//, '')).join(' · ')}
           </KV>
-          {coming.length > 0 && <KV k="coming">{coming.map((project) => project.title).join(' · ')}</KV>}
+          <KV k="ios">
+            {live.map((project) => project.title).join(' · ')} <span className="text-zinc-500">(App Store)</span>
+            {coming.length > 0 && <span className="text-zinc-500"> · {coming.map((project) => project.shortTitle).join(', ')} coming</span>}
+          </KV>
+          {builds.length > 0 && <KV k="builds">{builds.map((project) => project.title).join(' · ')}</KV>}
           <KV k="based">{PROFILE.location}</KV>
           <KV k="edu">{PROFILE.education}</KV>
           <div className="flex pt-1.5" aria-hidden>

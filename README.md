@@ -3,7 +3,7 @@
 Shreyas H Patil's portfolio: four Apple devices in a visionOS-style space.
 
 - **MacBook (About):** a terminal you can type in. Try `help`, `projects`, `open santa` or `contact`.
-- **iPhone (Projects):** an App Store Today tab. Cards with demos play screen recordings of the real apps; tap a card for its story, then **See it run**.
+- **iPhone (Projects):** an App Store Today tab for web and iOS work alike. Each card carries its platforms (Web, iOS). App cards play Simulator recordings (**See it run**); web projects show a browser window and open live.
 - **iPad (Experience):** a timeline, newest first, with 2026 month by month.
 - **Watch (Skills):** a Smart Stack of stats and the whole stack.
 

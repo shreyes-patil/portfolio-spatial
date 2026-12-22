@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { AppWindow, BatteryFull, Gamepad2, Layers, Play, Search, Signal, Wifi, X } from 'lucide-react';
+import { AppWindow, BatteryFull, Gamepad2, Globe, Layers, Play, Search, Signal, Smartphone, Wifi, X } from 'lucide-react';
 import { PROJECTS, projectById } from '../../constants';
 import type { Project } from '../../constants';
 import DemoVideo from '../DemoVideo';
@@ -39,7 +39,36 @@ const AppIcon: React.FC<{ project: Project; className?: string }> = ({ project, 
 
 const GetButton: React.FC<{ project: Project; solid?: boolean }> = ({ project, solid = false }) => {
   const base = `relative z-20 shrink-0 rounded-full px-4 py-1.5 text-[12px] font-bold tracking-wide uppercase`;
+  if (project.status === 'coming' && project.site) {
+    // On the web already, coming to the App Store: open the web app.
+    return (
+      <a
+        href={project.site.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(event) => event.stopPropagation()}
+        className={`${base} transition-colors ${solid ? 'bg-[#0a84ff] text-white hover:bg-[#3d9bff]' : 'bg-white/12 text-[#0a84ff] hover:bg-white/20'}`}
+        aria-label={`Open ${project.title} on the web`}
+      >
+        Open
+      </a>
+    );
+  }
   if (project.status === 'coming') return <span className={`${base} bg-white/10 text-white/50`}>Soon</span>;
+  if (!project.link && project.site) {
+    return (
+      <a
+        href={project.site.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={(event) => event.stopPropagation()}
+        className={`${base} transition-colors ${solid ? 'bg-[#0a84ff] text-white hover:bg-[#3d9bff]' : 'bg-white/12 text-[#0a84ff] hover:bg-white/20'}`}
+        aria-label={`Open ${project.title} (${project.site.label})`}
+      >
+        Open
+      </a>
+    );
+  }
   if (!project.link) return null;
   return (
     <a
@@ -54,6 +83,46 @@ const GetButton: React.FC<{ project: Project; solid?: boolean }> = ({ project, s
     </a>
   );
 };
+
+const PlatformChips: React.FC<{ project: Project; className?: string }> = ({ project, className = '' }) => (
+  <span className={`flex flex-wrap gap-1 ${className}`}>
+    {project.platforms.map((platform) => (
+      <span
+        key={platform}
+        className="inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[10px] font-semibold tracking-wide text-white/90 ring-1 ring-white/15 backdrop-blur"
+      >
+        {platform === 'Web' ? <Globe size={10} strokeWidth={2.6} /> : <Smartphone size={10} strokeWidth={2.6} />}
+        {platform}
+      </span>
+    ))}
+  </span>
+);
+
+/** A still screenshot: a phone screen rising from the bottom, or a browser window. */
+const StillShot: React.FC<{ still: NonNullable<Project['still']>; story?: boolean }> = ({ still, story = false }) =>
+  still.frame === 'phone' ? (
+    <div
+      className={`absolute left-1/2 aspect-[603/1311] -translate-x-1/2 overflow-hidden rounded-t-[18px] shadow-[0_-8px_40px_rgba(0,0,0,0.45)] ring-1 ring-white/25 ${
+        story ? 'top-[14%] w-[56%]' : 'top-[max(47%,6.75rem)] w-[58%]'
+      }`}
+    >
+      <img src={still.src} alt={still.alt} className="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
+    </div>
+  ) : (
+    <div
+      className={`absolute left-1/2 w-[112%] -translate-x-[46%] overflow-hidden rounded-t-[10px] bg-[#0b1220] shadow-[0_-8px_40px_rgba(0,0,0,0.5)] ring-1 ring-white/20 ${
+        story ? 'top-[22%]' : 'top-[max(50%,7rem)]'
+      }`}
+    >
+      <div className="flex h-5 items-center gap-1 bg-[#26262a] px-2" aria-hidden>
+        <span className="h-1.5 w-1.5 rounded-full bg-[#ff5f57]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#28c840]" />
+        <span className="ml-2 h-2.5 flex-1 rounded bg-white/10" />
+      </div>
+      <img src={still.src} alt={still.alt} className="block w-full" loading="lazy" />
+    </div>
+  );
 
 const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProject }) => {
   const now = useNow();
@@ -210,8 +279,10 @@ const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProj
                     className="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/80"
                     aria-label={`Open the story of ${project.title}`}
                   />
-                  <div className={`relative w-full overflow-hidden ${project.gradient} ${project.demo ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}>
-                    {project.demo ? (
+                  <div className={`relative w-full overflow-hidden ${project.gradient} ${project.demo || project.still ? 'aspect-[4/5]' : 'aspect-[4/3]'}`}>
+                    {project.still && !project.demo ? (
+                      <StillShot still={project.still} />
+                    ) : project.demo ? (
                       // The recording rises from the bottom in a phone screen: never cropped, never under text.
                       <div className="absolute top-[max(47%,6.75rem)] left-1/2 aspect-[720/1566] w-[58%] -translate-x-1/2 overflow-hidden rounded-t-[18px] shadow-[0_-8px_40px_rgba(0,0,0,0.45)] ring-1 ring-white/25">
                         <DemoVideo src={project.demo.src} poster={project.demo.poster} label={project.demo.caption} play={active && !story} focus="50% 0%" />
@@ -223,13 +294,16 @@ const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProj
                       </>
                     )}
                     <div className="absolute inset-x-0 top-0 p-4">
-                      <p className="text-[11px] font-bold tracking-wider text-white/75 uppercase">{project.badge}</p>
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[11px] font-bold tracking-wider text-white/75 uppercase">{project.badge}</p>
+                        <PlatformChips project={project} className="shrink-0 @max-[260px]:hidden" />
+                      </div>
                       <h3 className="mt-1 text-[clamp(18px,8.8cqw,26px)] leading-[1.1] font-bold text-white drop-shadow-lg">{project.title}</h3>
-                      {project.demo && (
+                      {(project.demo || project.still) && (
                         <p className="mt-1.5 text-[clamp(12px,4.75cqw,14px)] leading-snug font-medium text-white/85 @max-[260px]:hidden">{project.subtitle}</p>
                       )}
                     </div>
-                    {!project.demo && (
+                    {!project.demo && !project.still && (
                       <p className="absolute inset-x-0 bottom-0 p-4 text-[clamp(12px,4.75cqw,14px)] leading-snug font-medium text-white/90 drop-shadow">{project.subtitle}</p>
                     )}
                   </div>
@@ -237,7 +311,7 @@ const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProj
                     <AppIcon project={project} />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[13px] font-semibold text-white">{project.shortTitle}</p>
-                      <p className="truncate text-[11px] text-white/50">{project.tags.slice(0, 2).join(' · ')}</p>
+                      <p className="truncate text-[11px] text-white/50">{[project.platforms.join(' + '), ...project.tags.slice(0, 2)].join(' · ')}</p>
                     </div>
                     <div className="shrink-0 @max-[260px]:hidden">
                       <GetButton project={project} />
@@ -246,7 +320,7 @@ const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProj
                 </article>
               ))}
             </div>
-            <p className="px-6 pt-6 text-center text-[11px] text-white/35">Demos are screen recordings from the iOS Simulator.</p>
+            <p className="px-6 pt-6 text-center text-[11px] text-white/35">App demos are recordings from the iOS Simulator; web projects open live.</p>
           </div>
 
           {/* Tab bar */}
@@ -287,6 +361,8 @@ const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProj
                         manualPlay
                       />
                     </div>
+                  ) : storyProject.still ? (
+                    <StillShot still={storyProject.still} story />
                   ) : (
                     <AppIcon project={storyProject} className="absolute top-1/2 left-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-[26px] shadow-2xl" />
                   )}
@@ -296,6 +372,20 @@ const IPhoneView: React.FC<IPhoneViewProps> = ({ active, openProject, onOpenProj
                   <p className="text-[11px] font-bold tracking-wider text-white/50 uppercase">{storyProject.badge}</p>
                   <h3 className="mt-1 text-[clamp(21px,9.5cqw,28px)] leading-[1.08] font-bold text-white">{storyProject.title}</h3>
                   <p className="mt-1.5 text-[clamp(13px,5.1cqw,15px)] leading-snug text-white/70">{storyProject.subtitle}</p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <PlatformChips project={storyProject} />
+                    {storyProject.site && (
+                      <a
+                        href={storyProject.site.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0a84ff] hover:bg-white/15"
+                      >
+                        <Globe size={11} strokeWidth={2.6} />
+                        {storyProject.site.label}: {storyProject.site.url.replace(/^https?:\/\//, '')}
+                      </a>
+                    )}
+                  </div>
                   {storyProject.demo && (
                     <button
                       type="button"

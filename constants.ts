@@ -301,6 +301,7 @@ export const TIMELINE: TimelineEntry[] = [
       { date: 'Jun 2026', title: 'George Washington goes public', detail: "The company's first public AI persona, for America's 250th: no-login live voice in the browser 10 days after the first commit, with a History Fort Lauderdale debut, and coverage by WSVN 7News and Mashable." },
       { date: 'Jul 2026', title: 'Museum organization accounts', detail: 'Accounts for museum teams with 4 roles: owner, admin, contributor and viewer.' },
       { date: 'Aug 2026', title: 'Tests from zero, fail-closed MFA', detail: 'Added unit testing (now 255 XCTest tests) and routed every sign-in path through a fail-closed MFA gate.' },
+      { date: 'Sep 2026', title: 'A school mascot that talks', detail: "The first school persona: the school's own mascot. For its 100-inch lobby TV I built a stage layout with captions students can switch on, and pre-made video loops by default, with the live avatar opt-in." },
       { date: 'Oct 2026', title: 'Web parity in 3 weeks', detail: 'Ported Knowledge, Testing and Timeline from the web app for every role, on one default-deny access model.' },
       { date: 'Nov 2026', title: 'Santa website: 15 days to paid calls', detail: 'Built santa.constantlife.ai in Next.js, React and TypeScript, from first page to paid live video calls.' },
       { date: 'Dec 2026', title: 'ConstantLife submitted to the App Store', detail: 'First submission in a day, with compile-time feature flags splitting two products in one codebase.', project: 'constantlife' },

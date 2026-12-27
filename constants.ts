@@ -100,7 +100,7 @@ export const PROJECTS: Project[] = [
     tags: ['Next.js', 'Stripe', 'SwiftUI', 'LiveKit (WebRTC)', 'Core Image', 'Metal'],
     date: 'November – December 2026',
     description: [
-      'Kids video-call a live AI Santa. I built both versions: the website first, then the native app.',
+      'Kids video-call a live AI Santa. I built both versions: the website first, then the native app. It reached 100+ paying customers in its first month.',
       'The website, santa.constantlife.ai, went from first page to paid live video calls in 15 days: a parent purchase flow on Stripe, email-code sign-in, and Santa keyed into his scene in WebGL.',
       'The SwiftUI app was approved on its first App Store review, the same day work began. Calls run in real time over LiveKit (WebRTC), with a Core Image chroma-key kernel running on Metal.',
       'Santa is COPPA-compliant: payment doubles as verified parental consent, and the kids\' pages carry no analytics.',
